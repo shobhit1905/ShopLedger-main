@@ -2,13 +2,13 @@
 
 ## Project Structure
 
-This is a small Node.js and Express application. `server.js` wires middleware and routes; `routes/` contains API endpoints for products, orders, customers, and reports; `lib/` holds business logic such as pricing, inventory, tax, ledger, and JSON storage. The browser interface lives in `public/` (`index.html`, `css/`, and `js/`). `data/db.json` is the local data store, and `docs/architecture.svg` is the architecture diagram. There is currently no dedicated test directory.
+This is a small Node.js and Express application. `server.js` wires middleware and routes; `routes/` contains API endpoints for products, orders, customers, and reports; `lib/` holds business logic such as pricing, inventory, tax, ledger, and JSON storage. The browser interface lives in `public/` (`index.html`, `css/`, and `js/`). `data/db.json` is the local data store, and `docs/architecture.svg` is the architecture diagram. Automated tests live in `test/`.
 
 ## Build, Run, and Test
 
 - `npm install` installs the dependencies in `package.json`.
 - `npm start` starts the server on port 3000 by default; set `PORT` to use another port.
-- `npm test` is currently a placeholder that exits with an error because no test runner or tests are configured. Do not treat it as a passing test suite.
+- `npm test` runs the suite with Node.js's built-in test runner (`node --test`).
 
 ## Coding Style
 
@@ -16,7 +16,7 @@ Follow the existing JavaScript style: CommonJS `require`/`module.exports`, two-s
 
 ## Testing Guidelines
 
-No testing framework, coverage target, or test naming convention is established yet. For behavior changes, manually exercise the relevant API or UI flow against a local instance and record what you checked in the pull request. If adding automated tests, introduce and document the test runner and a repeatable command rather than relying on the placeholder `npm test`.
+Use `node:test` and `node:assert/strict` in `test/*.test.js`. Keep test data independent of `data/db.json`. For behavior changes, manually exercise the relevant API or UI flow against a local instance and record what you checked in the pull request.
 
 ## Commits and Pull Requests
 
