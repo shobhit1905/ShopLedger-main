@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+<title id="title">ShopLedger architecture and order flow</title>
+<desc id="desc">Browser UI connects to Express routes and modules, with numbered order placement flow ending in JSON storage. Invoice rendering is highlighted.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#526174"/></marker></defs>
+<rect width="1200" height="800" fill="#f6f8fb"/>
+<text x="36" y="42" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#172b4d">ShopLedger | architecture &amp; order flow</text>
+<text x="36" y="69" font-family="Arial,sans-serif" font-size="14" fill="#526174">Express POS · khata credit ledger · GST checkout · printable HTML invoice</text>
+<!-- browser -->
+<rect x="35" y="115" width="240" height="112" rx="12" fill="#e8f1ff" stroke="#4e79b8" stroke-width="2"/>
+<text x="55" y="144" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#172b4d">Browser UI · public/</text><text x="55" y="170" font-family="Arial,sans-serif" font-size="14" fill="#26364a">index.html · css/style.css</text><text x="55" y="194" font-family="Arial,sans-serif" font-size="14" fill="#26364a">js/app.js → /api requests</text>
+<!-- server -->
+<rect x="355" y="115" width="245" height="112" rx="12" fill="#e9f7ef" stroke="#4a9566" stroke-width="2"/>
+<text x="375" y="146" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#172b4d">server.js · Express app</text><text x="375" y="173" font-family="Arial,sans-serif" font-size="14" fill="#26364a">static public/ · bodyParser.json()</text><text x="375" y="198" font-family="Arial,sans-serif" font-size="14" fill="#26364a">mounts routes at /api</text>
+<path d="M275 171H350" stroke="#526174" stroke-width="2" marker-end="url(#arrow)"/>
+<!-- config -->
+<rect x="925" y="115" width="240" height="112" rx="12" fill="#fff4dc" stroke="#bd8b2d" stroke-width="2"/><text x="945" y="146" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#172b4d">config.js</text><text x="945" y="173" font-family="Arial,sans-serif" font-size="14" fill="#26364a">port · shop identity · GST slabs</text><text x="945" y="198" font-family="Arial,sans-serif" font-size="14" fill="#26364a">coupons · inventory defaults</text>
+<!-- routes -->
+<text x="35" y="276" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#172b4d">routes/ · mounted by server.js at /api</text>
+<rect x="35" y="292" width="260" height="74" rx="10" fill="#fff" stroke="#8b9aad"/><text x="54" y="320" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#172b4d">orders.js</text><text x="54" y="345" font-family="Arial,sans-serif" font-size="13" fill="#26364a">POST /orders · cancel · list · get</text>
+<rect x="315" y="292" width="260" height="74" rx="10" fill="#fff" stroke="#8b9aad"/><text x="334" y="320" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#172b4d">products.js</text><text x="334" y="345" font-family="Arial,sans-serif" font-size="13" fill="#26364a">products · active coupons</text>
+<rect x="595" y="292" width="260" height="74" rx="10" fill="#fff" stroke="#8b9aad"/><text x="614" y="320" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#172b4d">customers.js</text><text x="614" y="345" font-family="Arial,sans-serif" font-size="13" fill="#26364a">customers · khata settlement</text>
+<rect x="875" y="292" width="290" height="74" rx="10" fill="#fff" stroke="#8b9aad"/><text x="894" y="320" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#172b4d">reports.js</text><text x="894" y="345" font-family="Arial,sans-serif" font-size="13" fill="#26364a">dashboard · GST recon · preview · export</text>
+<path d="M477 227V278" stroke="#526174" stroke-width="2" marker-end="url(#arrow)"/>
+<!-- lib modules -->
+<text x="35" y="408" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#172b4d">lib/ · business logic</text>
+<g font-family="Arial,sans-serif" fill="#26364a" font-size="14">
+<rect x="35" y="427" width="200" height="67" rx="9" fill="#fff" stroke="#8b9aad"/><text x="51" y="455" font-size="15" font-weight="700">pricing.js</text><text x="51" y="478">subtotal · discount · GST</text>
+<rect x="250" y="427" width="200" height="67" rx="9" fill="#fff" stroke="#8b9aad"/><text x="266" y="455" font-size="15" font-weight="700">coupons.js</text><text x="266" y="478">validation · discount rules</text>
+<rect x="465" y="427" width="200" height="67" rx="9" fill="#fff" stroke="#8b9aad"/><text x="481" y="455" font-size="15" font-weight="700">inventory.js</text><text x="481" y="478">find · stock check/reserve</text>
+<rect x="680" y="427" width="200" height="67" rx="9" fill="#fff" stroke="#8b9aad"/><text x="696" y="455" font-size="15" font-weight="700">ledger.js</text><text x="696" y="478">khata balance · charge</text>
+<rect x="895" y="427" width="270" height="67" rx="9" fill="#fff" stroke="#8b9aad"/><text x="911" y="455" font-size="15" font-weight="700">orders.js</text><text x="911" y="478">create · cancel · query</text>
+<rect x="35" y="511" width="200" height="67" rx="9" fill="#fff" stroke="#8b9aad"/><text x="51" y="539" font-size="15" font-weight="700">tax.js</text><text x="51" y="562">HSN rate · CGST / SGST</text>
+<rect x="250" y="511" width="200" height="67" rx="9" fill="#fff" stroke="#8b9aad"/><text x="266" y="539" font-size="15" font-weight="700">store.js</text><text x="266" y="562">read/write db.json · audit</text>
+<rect x="465" y="511" width="200" height="67" rx="9" fill="#fff" stroke="#8b9aad"/><text x="481" y="539" font-size="15" font-weight="700">reports.js</text><text x="481" y="562">dashboard · GST summary</text>
+<rect x="680" y="511" width="200" height="67" rx="9" fill="#fff" stroke="#8b9aad"/><text x="696" y="539" font-size="15" font-weight="700">dates.js</text><text x="696" y="562">today · normalize · FY</text>
+<rect x="895" y="511" width="270" height="67" rx="9" fill="#ffe4dc" stroke="#db623b" stroke-width="3"/><text x="911" y="539" font-size="15" font-weight="700" fill="#87351f">invoice.js · highlighted</text><text x="911" y="562">computeInvoiceFigures · render</text>
+</g>
+<!-- data & flow -->
+<rect x="35" y="630" width="300" height="105" rx="11" fill="#f0eaff" stroke="#8060ad" stroke-width="2"/><text x="55" y="661" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#172b4d">data/db.json</text><text x="55" y="687" font-family="Arial,sans-serif" font-size="14" fill="#26364a">products · orders · customers</text><text x="55" y="710" font-family="Arial,sans-serif" font-size="14" fill="#26364a">settlements · auditLog · IDs</text>
+<rect x="375" y="615" width="790" height="135" rx="12" fill="#fff" stroke="#b2bdca" stroke-width="1.5"/><text x="397" y="643" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#172b4d">Numbered flow · POST /api/orders</text>
+<g font-family="Arial,sans-serif" font-size="13" fill="#26364a"><circle cx="407" cy="672" r="12" fill="#245e9b"/><text x="403" y="677" fill="white" font-weight="700">1</text><text x="427" y="677">UI submits item IDs, qty, coupon, customer/payment</text><circle cx="407" cy="704" r="12" fill="#245e9b"/><text x="403" y="709" fill="white" font-weight="700">2</text><text x="427" y="709">routes/orders: resolve product + check stock; validate coupon</text><circle cx="798" cy="672" r="12" fill="#245e9b"/><text x="794" y="677" fill="white" font-weight="700">3</text><text x="818" y="677">pricing → coupons/tax; optional ledger charge</text><circle cx="798" cy="704" r="12" fill="#245e9b"/><text x="794" y="709" fill="white" font-weight="700">4</text><text x="818" y="709">reserve stock → orders.add + audit → store.write JSON</text></g>
+<path d="M165 227V286H35M165 366V393H135V421M165 366V393H565V421M165 366V393H780V421M165 366V393H1030V421" fill="none" stroke="#96a3b2" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M335 675H369" stroke="#526174" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="938" y="765" width="18" height="14" rx="2" fill="#ffe4dc" stroke="#db623b" stroke-width="2"/><text x="965" y="777" font-family="Arial,sans-serif" font-size="12" fill="#26364a">Ticket focus: lib/invoice.js</text>
+</svg>
